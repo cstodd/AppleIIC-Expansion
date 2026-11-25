@@ -1,0 +1,29 @@
+# Changelog
+
+Newest first. Update at least every couple of hours of work and before ending a session (see `CLAUDE.md`).
+
+## 2026-11-25
+- **Added fresh-start docs:** `CLAUDE.md` (working rules, reading order, changelog rule, git, copyright, network notes,
+  owner-supplied files), `architecture.md` (proposed card design), `building.md` (research tooling + planned design
+  toolchain), `progress.md` (status snapshot and history), and this changelog.
+- **Added `tools/`:** `dis65.py` (py65-based 6502/65C02 disassembler for ROM ranges) and `prodos_extract.py` (lists and
+  extracts ProDOS disk images). Both re-tested against the //c ROM `$04` image and the DClock disk.
+- README: links to the new docs and tools.
+
+## 2026-11-17
+- `59dbee6` **RTC baseline changed** to the Laser rev 0.2 clock interface (its driver is 122 bytes and fits ProDOS's
+  clock slot, with no stub, aux body or swap). DClock emulation is optional. This corrected an earlier reading that was
+  based on the Laser repo's stale rev 0.1 notes; the Laser notes were marked superseded there (Laser PR #2).
+- `4f4a54d` DClock compatibility clarified: emulate the *protocol* in the CPLD; no DS1215/DS1315 fitted. Data-sheet check deferred.
+- `50bfb31` `docs/rtc-dclock.md`: the a2heaven RamExpress II+ (prior art); the AE DClock protocol from AE's `SOURCE.UTIL`
+  and the disassembled `AE.CLOCK.PTCH` (unlock `C5 3A A3 5C ×2` on D0 at `$08xxxx`; the ProDOS patch leaves `$C0C1` unset).
+- `5642b1f` Applefritter findings: //c+ compatibility conflict, the //c+ card bridges over the CPU ("Tiger Tail Plus"),
+  a floating bus fools the size test (so absent memory must drive a non-matching value).
+- `fed3e37` Confirmed the card driver in //c ROM `$03`/`$04` matches the IIe card ROM byte-for-byte. ROM `$04` changes only
+  the STATUS reply.
+- `d9b0106` `docs/firmware-analysis.md`: hardware requirements from disassembling the IIe card ROM 341-0344A.
+- `18e2bc5` `docs/card-reference.md`: from the *Apple IIc Memory Expansion Card Technical Reference* (20-bit pointer, gate
+  array + PAL + '245, refresh, layout, ROM map). Pin 23 = A14 confirmed.
+- `fa42bdc` `docs/sources.md`: Apple tech notes, dealer installation guide, IIc+ accelerator appendix.
+- `3cb5634` Research start: README, `docs/j13-memory-expansion-connector.md`, `docs/open-questions.md`, reference crops.
+- `cfa035b` Initial commit (README).

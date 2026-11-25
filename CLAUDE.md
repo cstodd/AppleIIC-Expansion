@@ -1,0 +1,62 @@
+# CLAUDE.md: working rules for this repo
+
+## What this is
+Research toward an **Apple //c (and maybe //c+) memory + clock card**: 1 MB SRAM, a CPLD and a battery-backed RTC on
+the //c's internal memory-expansion connector (J13). It is the //c sibling of the Laser 128EX card in
+[cstodd/Laser128EX-Expansion](https://github.com/cstodd/Laser128EX-Expansion).
+
+**Status: research only.** No hardware or firmware design starts until the Laser card has been built and validated
+in a real machine. Don't start design work unless the owner says the gate has been passed.
+
+## Starting a fresh session: read in this order
+1. This file.
+2. [`progress.md`](progress.md): where the project is, what's decided, what's next.
+3. The newest entries of [`changelog.md`](changelog.md): what changed recently.
+4. [`architecture.md`](architecture.md): the proposed card design and why.
+5. [`docs/open-questions.md`](docs/open-questions.md): the working to-do list.
+6. Only then, the specific `docs/*.md` you need. Don't read every doc up front. [`README.md`](README.md) indexes them.
+7. [`building.md`](building.md) when you need the research tools (disassembly, disk extraction, PDF crops).
+
+## Keeping the hand-off docs current (required)
+- **`changelog.md`: update it at least every couple of hours of work together**, and always before ending a session
+  or switching to a different task. Add a dated entry (newest first) listing what changed, with commit hashes when you
+  have them, and any decisions or corrections. Short bullets; enough for a fresh session to know what happened
+  without the conversation.
+- **`progress.md`:** update it whenever the status, a decision, the next steps or a blocker changes. Keep it a snapshot
+  of *now* plus a short history, not a log (the log is `changelog.md`).
+- **`docs/open-questions.md`:** tick items off (with a link to where they're answered) and add new ones as they come up.
+- **`README.md`:** keep the contents table in step when docs are added or renamed.
+- Commit and push these updates with the work they describe; don't leave them uncommitted.
+
+## Git
+- **Research phase: commit straight to `main` and push.** The owner asked for this. Once development starts, switch to
+  a normal branch + pull request workflow and update this rule.
+- Commit messages: a short imperative subject with a prefix (`Research:`, `Docs:`, `Tools:`), then a body saying what
+  and why. No AI model names or IDs in commits or repo files.
+- Pushing from this repo's shallow clone: `git -c push.negotiate=true push origin main`.
+
+## Content rules
+- **Copyright:** don't commit Apple/APDA manuals, ROM images, AE source code or other third-party files. Commit
+  summaries, short quotes, short code excerpts and small figure crops (`docs/ref/`), with the source named.
+- **Facts vs leads:** cite the source for every fact (document, page or figure, or URL). Mark forum posts and
+  inferences as leads, not facts. When OCR text looks wrong, check the page image (this caught the J13 pin-23 misprint).
+- Write in plain English; explain jargon the first time it appears in a doc.
+- The Laser card's own docs live in the Laser repo. Link to them (its default branch is
+  `claude/laser-128-memory-expansion-ajn1b3`; use `blob/HEAD/...` links), don't copy them. Changes to the Laser repo
+  are handled in its own sessions, on a branch + PR, not from here unless the owner asks.
+
+## Files the owner supplied (not in the repo)
+These were uploaded in chat and aren't committed (copyright). A new session doesn't have them: ask the owner to
+upload them again if they're needed.
+- *Apple IIc Memory Expansion Card Technical Reference* (APDA A2G0047) PDF. Summarised in `docs/card-reference.md`.
+- //c ROM `$03` and ROM `$04` images (32 KB each: main bank at `$0000`, aux bank at `$4000`). Analysed in
+  `docs/firmware-analysis.md`.
+
+## Network (cloud environment "Laser128EX-Expansion")
+- Reachable and useful: `mirrors.apple2.org.za` (Asimov mirror; `site_files.txt` indexes it),
+  `www.applefritter.com` (forums; search: `/search/node?keys=...`), `www.a2heaven.com`, `www.analog.com` (Maxim/Dallas
+  data sheets).
+- Allowed but **not reachable** from here: `www.applelogic.org` (its HTTPS certificate chain fails), `wiki.apple2.org`
+  (gateway can't connect), `web.archive.org` (connection dropped during the handshake).
+- **When a host is blocked, ask the owner to allow it** (propose the environment change) before concluding something
+  can't be found. Use `https://` URLs; plain `http://` doesn't go through the proxy.

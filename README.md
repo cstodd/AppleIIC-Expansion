@@ -9,7 +9,17 @@ No hardware design yet. Building waits until the Laser card has been produced an
 machine. Until then this repo collects research: connector, timing, firmware and mechanical facts about the
 memory-expandable //c (ROM `$03`/`$04`) and the //c+.
 
-## Contents
+## Start here
+
+| File | What |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Working rules and the reading order for a fresh session |
+| [progress.md](progress.md) | Where the project is now, decisions, next steps, history |
+| [changelog.md](changelog.md) | Dated log of changes |
+| [architecture.md](architecture.md) | Proposed card design (CPLD, SRAM, RTC, power, mechanics) |
+| [building.md](building.md) | Research tools (`tools/`) and the planned design toolchain |
+
+## Research docs
 
 | File | What |
 |---|---|
@@ -20,6 +30,7 @@ memory-expandable //c (ROM `$03`/`$04`) and the //c+.
 | [docs/sources.md](docs/sources.md) | Documents found (and where), key facts from each, and what's still missing or blocked |
 | [docs/open-questions.md](docs/open-questions.md) | Things still to find out before a design starts |
 | [docs/ref/](docs/ref/) | Crops of the source pages |
+| [tools/](tools/) | `dis65.py` (6502 disassembly of ROM ranges), `prodos_extract.py` (ProDOS disk images) |
 
 ## Key finding so far
 
