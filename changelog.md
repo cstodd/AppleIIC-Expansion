@@ -10,6 +10,10 @@ Newest first. Update at least every couple of hours of work and before ending a 
   `.jed`. Passes as RTL and as fitted equations. //c bus timing is assumed, not measured.
 - **Power:** the part draws 160–180 mA at full power, so 105 of 128 macrocells run in reduced-power mode. `/WE`, MA and the PH0 delay loop
   stay fast; with `/WE` slow, writes fail in simulation.
+- **Clock software ported** (`software/rev01`): 122-byte driver, CLOCK.SYSTEM, SET.CLOCK, data disk. `test.py` emulates it, then
+  replays its bus cycles into the CPLD Verilog and the fitted equations: all reads match.
+- **Owner decisions:** battery-back the SRAM; have JLCPCB fit the CPLD (LCSC stock is thin, so it may need Global Sourcing or
+  consignment).
 - No independent fuse check as on the Laser card: the open fuse database lacks the ATF1508AS.
 - Corrected: the Laser repo's default branch is now `main`.
 

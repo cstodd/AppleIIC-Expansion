@@ -2,6 +2,7 @@
 // CPLD + 74AHCT245 + MAX693A CE gate + 2 x 512K x 8 SRAM (data-sheet timing checks) + DS3234.
 //
 //   iverilog -g2012 -o tb iic_ramcard.v tb_iic_ramcard.v && vvp -n tb [+quick]
+//   vvp -n tb +trace=FILE   replays CPU bus cycles recorded by software/rev01/test.py instead (1 MHz)
 //
 // NOTHING HERE IS MEASURED ON A //c YET. The bus timing is 65C02 data-sheet style (address valid late in PH0 low,
 // 10 ns holds) and assumes the CPU's internal phase 2 doesn't lag PH0, the worst case for holds. Replace it
@@ -192,13 +193,27 @@ module tb;
         for (i = 0; i < 300; i += 7) if (ads[i] != 20'h5A500 && ads[i] != 20'h31400) begin ptr(ads[i]); expect8(16'hC0C3, shadow[ads[i]], "ram at the end"); end
     end endtask
 
+    // replay: one "write address data" line per bus cycle; data zz on a read = the card must not drive it
+    reg [1023:0] tname; integer tf, n_cyc = 0, n_card = 0, tw; reg [15:0] ta; reg [7:0] td;
+    task replay; begin
+        tf = $fopen(tname, "r"); ck(tf != 0, "open trace");
+        reset_n = 0; idle(3); reset_n = 1; idle(2);
+        while ($fscanf(tf, "%d %h %h", tw, ta, td) == 3) begin
+            n_cyc++; if (ta[15:4] == 12'hC0C) n_card++;
+            if (tw) wr(ta, td); else expect8(ta, td, "trace read");
+        end
+        ck(n_card > 500, "trace has card cycles"); ck(dbg0 === 0 && rtc_cs_n === 1, "clock port locked at the end");
+        $display("trace: %0d bus cycles, %0d to the card, %0d mismatches", n_cyc, n_card, errors);
+    end endtask
+
     initial begin
         for (k = 0; k < 8; k++) kb[k] = KEY[63 - 8*k -: 8];
         min_margin[0] = 1e9; min_margin[1] = 1e9;
         #20 ph0 = 0; t_fall = $realtime;
-        for (int f = 0; f < 2; f++) begin fast = f; all_tests; end
+        if ($value$plusargs("trace=%s", tname)) replay;
+        else for (int f = 0; f < 2; f++) begin fast = f; all_tests; end
         // 10. key matcher, exhaustive: every state x every byte, the state after found by which key tail unlocks
-        if (!$test$plusargs("quick")) for (s = 0; s < 8; s++) for (i = 0; i < 256; i++) begin
+        if (!$test$plusargs("quick") && !$test$plusargs("trace")) for (s = 0; s < 8; s++) for (i = 0; i < 256; i++) begin
             nxt = (i == kb[s]) ? s + 1 : (i == kb[0]) ? 1 : 0;
             for (j = 0; j < ((nxt == 8) ? 1 : 8); j++) begin
                 pwr_rst_n = 0; #20 pwr_rst_n = 1; wr(16'hC400, 0);
@@ -242,10 +257,10 @@ module sram #(parameter real T_AA = 55, T_OE = 30, T_DW = 25, T_WP = 45)
     end
 endmodule
 
-// DS3234 SPI model (mode 3: SCLK idles high when CS falls). Registers 00h-06h only. Checks the datasheet
+// DS3234 SPI model (mode 3: SCLK idles high when CS falls). Registers wrap at 32. Checks the datasheet
 // timing that matters for this interface; DOUT changes tCDD = 80 ns after SCLK falls.
 module ds3234(input cs_n, input sclk, inout dio);
-    reg [7:0] regs [0:7];
+    reg [7:0] regs [0:31];
     integer viol = 0, fight = 0, edges = 0, nread = 0;
     reg [7:0] sh, addr; integer nbit; reg addr_done, rmode, dout_en, dout;
     real t_fall = -1e9, t_rise = -1e9, t_csf = -1e9, t_csr = -1e9, t_d = 0;
@@ -270,7 +285,7 @@ module ds3234(input cs_n, input sclk, inout dio);
         if ($realtime - t_rise < 110) v("SCLK high time < 110 ns");
         if (addr_done && rmode) begin
             dout_en <= #80 1;
-            dout <= #80 regs[addr[2:0]][7 - (nbit % 8)];
+            dout <= #80 regs[addr[4:0]][7 - (nbit % 8)];
         end
     end else edges++;
     always @(posedge sclk) if (!cs_n) begin
@@ -285,7 +300,7 @@ module ds3234(input cs_n, input sclk, inout dio);
             if (nbit % 8 == 0) begin addr = addr + 1; nread++; end
         end else begin
             sh = {sh[6:0], dio}; nbit++;
-            if (nbit % 8 == 0) begin regs[addr[2:0]] = sh; addr = addr + 1; end
+            if (nbit % 8 == 0) begin regs[addr[4:0]] = sh; addr = addr + 1; end
         end
     end
     // DIN hold: DIO must not change within 30 ns after a rising edge while writing

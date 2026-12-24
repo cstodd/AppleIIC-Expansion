@@ -11,7 +11,7 @@ _Last updated: 2026-12-24._
 |---|---|
 | CPLD (`cpld/rev01`) | Logic written and fitted: ATF1508AS TQFP-100, 85/128 macrocells. Passes simulation as Verilog and as fitted equations. **Bus timing assumed, not measured** |
 | Schematic, board | Not started. Need //c measurements first |
-| Clock driver | Not started (retarget the Laser's 122-byte driver) |
+| Clock software (`software/rev01`) | Driver (122 bytes), CLOCK.SYSTEM and SET.CLOCK done. Pass in emulation and when replayed into the CPLD logic. Not run on hardware |
 
 ### Settled (with where it's documented)
 - **Connector:** the //c J13 pinout is confirmed from three sources. Pin 23 = A14; the IIc Technical Reference table
@@ -38,9 +38,8 @@ _Last updated: 2026-12-24._
 1. On a real //c: scope J13 (write-data hold after PH0 falls; does the motherboard drive D0–D7 on a `$C0Cx` read?), measure
    the connector, stand-offs and clearance, and the +5 V current. List: [docs/preliminary-design.md](docs/preliminary-design.md) §7.
 2. Put the measured timing into the CPLD testbench and re-run it.
-3. Owner decisions: battery-backed SRAM (assumed yes), who solders the TQFP-100.
-4. Retarget the Laser clock driver and test it in emulation. This doesn't need hardware.
-5. Schematic, then board.
+3. Confirm the CPLD's lifecycle status and how JLCPCB will get it (preliminary-design.md §1).
+4. Schematic, then board. Decided: battery-backed SRAM; JLCPCB fits the CPLD.
 
 ## Where we've been
 
@@ -48,6 +47,6 @@ _Last updated: 2026-12-24._
 |---|---|
 | 2026-11-17 | Started in the Laser repo with a J13 comparison, then moved the //c research here. Found the J13 pinout (and its misprint), Apple's tech notes, the dealer installation guide and IIc+ accelerator notes. Read the card's own technical reference (supplied by the owner). Disassembled the card firmware (IIe ROM 341-0344A), then confirmed it against //c ROM `$03`/`$04` (supplied by the owner). Applefritter research (//c+ conflict, "Tiger Tail Plus", floating-bus size-test failure). Found the a2heaven RamExpress II+ and worked out AE's DClock protocol from AE's source. Settled the RTC baseline on the Laser rev 0.2 interface. |
 | 2026-11-25 | Added the fresh-start docs (`CLAUDE.md`, `architecture.md`, `building.md`, `progress.md`, `changelog.md`) and the research tools in `tools/`. |
-| 2026-12-24 | Laser card validated, so design started. Chose the ATF1508AS by fitting both candidates; wrote, fitted and simulated the rev 0.1 CPLD logic. |
+| 2026-12-24 | Laser card validated, so design started. Chose the ATF1508AS by fitting both candidates; wrote, fitted and simulated the rev 0.1 CPLD logic. Ported the clock driver. Decided: battery-backed SRAM, CPLD fitted by JLCPCB. |
 
 Details per change: [changelog.md](changelog.md).

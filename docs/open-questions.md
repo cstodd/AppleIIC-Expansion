@@ -51,7 +51,8 @@ schematic apply too. See [sources.md](sources.md).
 - [ ] (Deferred until the RTC choice is made.) Whether to stay DClock-compatible. If yes, the CPLD emulates the phantom-clock
       *protocol*; no DS1215/DS1315 is fitted. Then get the exact recognizer rules from the DS1215/DS1315 data sheet (reads during
       recognition, whether the RAM write still happens).
-- [ ] Battery-back the SRAM too, as the a2heaven RamExpress II+ does? (product decision)
+- [x] Battery-back the SRAM: **yes** (owner, 2026-12-24).
+- [ ] ATF1508AS lifecycle: a distributor listing shows a projected end-of-life date. Check with Microchip before a board order.
 
 ## Sources to find
 - Apple II Memory Expansion Card (670-0024) schematic (applelogic.org, blocked here)

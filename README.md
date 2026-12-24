@@ -18,6 +18,7 @@ memory-expandable //c (ROM `$03`/`$04`) and the //c+.
 | [changelog.md](changelog.md) | Dated log of changes |
 | [docs/preliminary-design.md](docs/preliminary-design.md) | **The current design**: CPLD choice, parts, connections, power, what was checked |
 | [cpld/rev01/](cpld/rev01/) | CPLD Verilog, testbench, pins and fit (`.jed`) |
+| [software/rev01/](software/rev01/) | ProDOS clock driver, installer and SET.CLOCK, with tests |
 | [architecture.md](architecture.md) | Background and reasoning (CPLD, SRAM, RTC, power, mechanics) |
 | [building.md](building.md) | Research tools (`tools/`), CPLD build, planned board/driver toolchain |
 

@@ -6,7 +6,7 @@ the //c's internal memory-expansion connector (J13). It is the //c sibling of th
 [cstodd/Laser128EX-Expansion](https://github.com/cstodd/Laser128EX-Expansion).
 
 **Status: preliminary design (since 2026-12-24).** The Laser rev 0.2 card works in a real machine, and the owner asked for
-a preliminary design. The CPLD logic exists and simulates; schematic and board wait for measurements on a real //c
+a preliminary design. The CPLD logic and clock software exist and pass in simulation; schematic and board wait for measurements on a real //c
 (`docs/preliminary-design.md` §7).
 
 ## Starting a fresh session: read in this order
@@ -36,6 +36,7 @@ a preliminary design. The CPLD logic exists and simulates; schematic and board w
   and why. No AI model names or IDs in commits or repo files.
 - If a push from a shallow clone fails, try `git -c push.negotiate=true push -u origin <branch>`.
 - **CPLD changes:** `cpld/rev01/fit/build.sh` must pass before committing; commit the new `.jed` and `.fit` with the source.
+- **Clock software or port-protocol changes:** `software/rev01/build.py` and `test.py` must pass (ALL PASS; driver ≤ 125 bytes).
 
 ## Content rules
 - **Copyright:** don't commit Apple/APDA manuals, ROM images, AE source code or other third-party files. Commit

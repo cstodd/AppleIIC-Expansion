@@ -18,8 +18,18 @@ The same logic was fitted to both candidates with Atmel's fitter:
 - The Laser's 44-pin ATF1504AS is ruled out by pins alone (32 I/O).
 - The ATF1508AS in PLCC-84 would be socketable but is end-of-life. **The TQFP-100 can't be socketed**: 0.5 mm pitch,
   soldered, programmed in place over JTAG.
-- Stock (from the Laser repo's `docs/sourcing.md`, Nov 2026): active, about 1.8k at DigiKey, almost none at LCSC. Check again
-  before ordering.
+
+**Decision (2026-12-24): order the boards from JLCPCB with the CPLD fitted.**
+- JLCPCB stocks almost none: LCSC part C31179 shows 5–11 pieces at about $23. DigiKey (~1.8k in Nov 2026) and Mouser (180, about
+  $14–18) have it. These are listing snapshots; check before ordering.
+- If LCSC has too few, JLCPCB can buy it (*Global Sourcing*: 9–15 days, non-refundable, and it must arrive before the assembly order
+  can be placed) or accept parts we ship (*consignment*). Sources: JLCPCB help pages on both services.
+- A distributor listing shows a projected end-of-life date for this part. **Not confirmed**: check Microchip's status before
+  committing to a board.
+- It arrives **blank**. Program it through J2 with the ATDH1150USB, as on the Laser card. So J2 must work with the board on the
+  bench, powered from a supply.
+- Once a board is being assembled anyway, surface-mount versions of the other chips cost little extra and keep the card low, which
+  helps under the keyboard. Recommended; decide with the clearance measurement. Keep all assembled parts on one side.
 
 ## 2. Parts
 
@@ -34,8 +44,8 @@ The same logic was fitted to both candidates with Atmel's fitter:
 | R1, C1 | 0 Ω; C1 not fitted | PH0 delay loop (section 4) |
 | J1, J2 | 2×17 mate for J13; 2×5 JTAG | |
 
-U2–U6 and the battery circuit are the ones proven on the Laser rev 0.2 card. **Battery-backing the SRAM is assumed here**
-because that circuit already does it; the owner can still drop it. Package choice (DIP sockets or surface mount) waits for the
+U2–U6 and the battery circuit are the ones proven on the Laser rev 0.2 card, which draws 3.63 µA from the battery when off.
+**The SRAM is battery-backed** (owner's decision, 2026-12-24). Package choice (DIP sockets or surface mount) waits for the
 clearance under the keyboard.
 
 ## 3. Connections
@@ -79,8 +89,9 @@ Other behaviour, all from [firmware-analysis.md](firmware-analysis.md): `$C0C2` 
 /RESET turns the registers off until a `$C4xx` access. /RESET also locks the clock port. It doesn't clear the pointer; whether
 Apple's card does is unknown.
 
-**Clock port:** the Laser rev 0.2 protocol unchanged (same 8-byte key, same control bits). The 122-byte ProDOS driver should need
-only new addresses (`$C0D0`–`$C0D3` → `$C0C0`–`$C0C3`, `$C500` → `$C400`). That port hasn't been written or tested.
+**Clock port:** the Laser rev 0.2 protocol unchanged (same 8-byte key, same control bits). The 122-byte ProDOS driver
+needed only new addresses. It passes in emulation, and its recorded bus cycles replay correctly into this logic:
+[`software/rev01`](../software/rev01/README.md).
 
 ## 5. Power
 
@@ -120,4 +131,4 @@ Read data is ready about 390 ns before PH0 falls at 1 MHz (assumed 4 MHz bus: 27
    falls, and whether the motherboard drives D0–D7 during a `$C0Cx` read (if it does, U2 would fight it).
 2. **Measure the mechanics:** connector type, height, keying at pins 17/18, stand-off holes, clearance under the keyboard.
 3. **Measure the //c's +5 V current** without the card.
-4. **Owner decisions:** keep the SRAM battery-backed? Is hand-soldering a 0.5 mm TQFP acceptable, or should the assembler fit it?
+4. **Check the CPLD's lifecycle status and stock** (section 1).
