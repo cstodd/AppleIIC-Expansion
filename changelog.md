@@ -2,6 +2,17 @@
 
 Newest first. Update at least every couple of hours of work and before ending a session (see `CLAUDE.md`).
 
+## 2026-12-24
+- **Preliminary design started** at the owner's request; the Laser rev 0.2 card is working, so the gate is met. Work moved
+  from `main` to a branch. New: `docs/preliminary-design.md`.
+- **CPLD chosen: ATF1508AS-10AU100 (TQFP-100).** The same logic fits at 85/128 macrocells; a TQFP-100 ATF1504AS came out full (65/64).
+- **`cpld/rev01/`:** Verilog, testbench (Apple's ROM diagnostics, RAM, clock port, SRAM/DS3234 timing), locked pins, fit scripts,
+  `.jed`. Passes as RTL and as fitted equations. //c bus timing is assumed, not measured.
+- **Power:** the part draws 160–180 mA at full power, so 105 of 128 macrocells run in reduced-power mode. `/WE`, MA and the PH0 delay loop
+  stay fast; with `/WE` slow, writes fail in simulation.
+- No independent fuse check as on the Laser card: the open fuse database lacks the ATF1508AS.
+- Corrected: the Laser repo's default branch is now `main`.
+
 ## 2026-11-25
 - `7e9d71c` **Added fresh-start docs:** `CLAUDE.md` (working rules, reading order, changelog rule, git, copyright, network notes,
   owner-supplied files), `architecture.md` (proposed card design), `building.md` (research tooling + planned design

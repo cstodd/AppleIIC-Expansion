@@ -1,8 +1,8 @@
 # Architecture overview (proposed)
 
-This is the **proposed** design for the //c memory + clock card, built from the research in `docs/`. Nothing has been
-designed or built yet. Every choice here is open until the Laser 128EX card is validated (see `progress.md`). Sources
-for each fact are in the linked docs.
+Background and reasoning for the //c memory + clock card, built from the research in `docs/`. The **current design** (CPLD
+choice, parts, connections, power, checks) is in [docs/preliminary-design.md](docs/preliminary-design.md); where the two differ, that
+one is right. Nothing has been built yet. Sources for each fact are in the linked docs.
 
 ## 1. The big difference from the Laser card
 
@@ -74,10 +74,10 @@ From [card-reference.md](docs/card-reference.md) and [firmware-analysis.md](docs
 No refresh logic (SRAM). Apple's card uses a gate array + 16L8 PAL + 74HCT245 for all of this plus DRAM refresh.
 
 **Size:** much bigger than the Laser CPLD in pins. It needs about 17 inputs (14 address, R/W, PH0, /RESET), 8 data,
-20 SRAM address outputs, about 5 SRAM/'245 controls and 3 RTC pins: **about 50–55 I/O**. The Laser rev 0.2's ATF1504AS
+20 SRAM address outputs, about 5 SRAM/'245 controls and 3 RTC pins: **about 50–55 I/O** (the fitted design uses 58, plus the 4 dedicated inputs). The Laser rev 0.2's ATF1504AS
 (PLCC-44, 32 I/O) is too small. An **ATF1508AS TQFP-100** (80 I/O, active; the PLCC-84 is EOL) fits. Alternatively
-external counters/latches could hold the pointer, but read-back makes that awkward. Macrocells: the 20-bit pointer, the
-read-back multiplexer and the RTC key matcher; estimate after a first fit.
+external counters/latches could hold the pointer, but read-back makes that awkward. **Chosen: ATF1508AS TQFP-100**, 85 of 128 macrocells
+in the first fit. A TQFP-100 ATF1504AS has enough pins but the logic fills it completely.
 
 ## 4. Real-time clock
 

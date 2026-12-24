@@ -1,7 +1,7 @@
 # Open questions
 
-Research to do before any //c design work. Building starts only after the Laser 128EX card is validated
-on real hardware.
+The preliminary design ([preliminary-design.md](preliminary-design.md)) assumes answers to some of these; the timing and
+mechanical ones must be measured before a schematic or board.
 
 ## Card behaviour
 The //c card is "functionally identical" to the IIe card (Apple II Memory Expansion Card), so its docs and
@@ -18,6 +18,7 @@ schematic apply too. See [sources.md](sources.md).
       bus directly.
 
 ## Timing (scope on a real //c and //c+)
+- [ ] **First priority:** how long the CPU holds write data after PH0 falls (the design's tightest point).
 - [ ] Read: data setup and hold around the falling edge of PH0.
 - [ ] Write: when data is valid relative to PH0 and R/W.
 - [ ] //c+ (4 MHz): what Apple's card needs a different PAL for, and whether `$C0Cx` accesses slow to 1 MHz.
@@ -25,6 +26,9 @@ schematic apply too. See [sources.md](sources.md).
   original card doesn't work in the //c+, but forum sellers say Apple's card and the Chinook C-RAM work there. Apple had a
   separate //c+ card ("Tiger Tail Plus", per Jeff Mazur on Applefritter).
   Lesson from the 128EX: strobes timed off the CPU at 1 MHz can come from a different path when accelerated.
+
+## Power
+- [ ] How much of the converter's 1.5 A at +5 V (IIc Technical Reference, Table 11-4) a //c already uses. The CPLD needs ~100 mA (estimate).
 
 ## Mechanical
 - [x] Mounting: component side down on four nylon stand-offs, connector on the right, under the keyboard. Only
