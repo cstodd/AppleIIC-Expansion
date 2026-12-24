@@ -3,7 +3,7 @@
 Newest first. Update at least every couple of hours of work and before ending a session (see `CLAUDE.md`).
 
 ## 2026-11-25
-- **Added fresh-start docs:** `CLAUDE.md` (working rules, reading order, changelog rule, git, copyright, network notes,
+- `7e9d71c` **Added fresh-start docs:** `CLAUDE.md` (working rules, reading order, changelog rule, git, copyright, network notes,
   owner-supplied files), `architecture.md` (proposed card design), `building.md` (research tooling + planned design
   toolchain), `progress.md` (status snapshot and history), and this changelog.
 - **Added `tools/`:** `dis65.py` (py65-based 6502/65C02 disassembler for ROM ranges) and `prodos_extract.py` (lists and
