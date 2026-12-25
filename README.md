@@ -3,10 +3,10 @@
 Apple //c variant of the [Laser 128EX memory + clock card](https://github.com/cstodd/Laser128EX-Expansion)
 (SRAM in place of DRAM, a CPLD, DS3234 RTC).
 
-## Status: research only
+## Status: preliminary design
 
-No hardware design yet. Building waits until the Laser card has been produced and validated in a real
-machine. Until then this repo collects research: connector, timing, firmware and mechanical facts about the
+The Laser card works in a real machine, so design has started. The CPLD logic is written, fitted (ATF1508AS, TQFP-100) and
+simulated. No schematic or board yet: those wait for measurements on a real //c. The repo also holds the research on the
 memory-expandable //c (ROM `$03`/`$04`) and the //c+.
 
 ## Start here
@@ -16,8 +16,13 @@ memory-expandable //c (ROM `$03`/`$04`) and the //c+.
 | [CLAUDE.md](CLAUDE.md) | Working rules and the reading order for a fresh session |
 | [progress.md](progress.md) | Where the project is now, decisions, next steps, history |
 | [changelog.md](changelog.md) | Dated log of changes |
-| [architecture.md](architecture.md) | Proposed card design (CPLD, SRAM, RTC, power, mechanics) |
-| [building.md](building.md) | Research tools (`tools/`) and the planned design toolchain |
+| [docs/preliminary-design.md](docs/preliminary-design.md) | **The current design**: CPLD choice, parts, connections, power, what was checked |
+| [cpld/rev01/](cpld/rev01/) | CPLD Verilog, testbench, pins and fit (`.jed`) |
+| [docs/bench-guide.md](docs/bench-guide.md) | Step-by-step measurements on a real //c (or //c+), with result tables |
+| [docs/iic-plus.md](docs/iic-plus.md) | How the //c+ accelerator works and what it means for the card |
+| [software/rev01/](software/rev01/) | ProDOS clock driver, installer and SET.CLOCK, with tests |
+| [architecture.md](architecture.md) | Background and reasoning (CPLD, SRAM, RTC, power, mechanics) |
+| [building.md](building.md) | Research tools (`tools/`), CPLD build, planned board/driver toolchain |
 
 ## Research docs
 
@@ -28,7 +33,7 @@ memory-expandable //c (ROM `$03`/`$04`) and the //c+.
 | [docs/firmware-analysis.md](docs/firmware-analysis.md) | What the card firmware needs from the hardware (register read-back, wrap, size test), from a disassembly |
 | [docs/rtc-dclock.md](docs/rtc-dclock.md) | RTC options: port the Laser rev 0.2 interface (baseline) or emulate AE's DClock (the //c clock convention); the DClock protocol; the a2heaven RamExpress II+ (existing SRAM + RTC card) |
 | [docs/sources.md](docs/sources.md) | Documents found (and where), key facts from each, and what's still missing or blocked |
-| [docs/open-questions.md](docs/open-questions.md) | Things still to find out before a design starts |
+| [docs/open-questions.md](docs/open-questions.md) | Things still to find out or measure |
 | [docs/ref/](docs/ref/) | Crops of the source pages |
 | [tools/](tools/) | `dis65.py` (6502 disassembly of ROM ranges), `prodos_extract.py` (ProDOS disk images) |
 

@@ -15,6 +15,9 @@ What has been found, where it is, and what it tells us. Asimov mirror base:
 | *Apple IIc Memory Expansion Card Dealer Installation Instructions* (030-1379-A) | `documentation/hardware/storage/memory/` | See "Mechanical and service" below |
 | *Apple IIe Memory Expansion Card Owner's Guide* (file named "Apple IIc Memory Card Owners Guide.pdf"), *Apple II Memory Expansion Card User's Manual* | `documentation/hardware/storage/memory/` | User level only. No register or hardware detail (the II manual's Appendix B points programmers to the firmware calls) |
 | IIc Plus Technical Reference, Appendix H, *Controlling the Apple IIc Plus Accelerator* | `documentation/hardware/machines/IIcPlus_Zip_HWRefAppendixH.pdf` | The cache glue gate array (CGGA) has a speed bit per port. **Port 4 defaults to fast** (with ports 3 and 7); ports 1, 2, 5 and 6, the speaker and the paddles default to 1 MHz |
+| *Apple IIc Plus Technical Look* (HyperCard stack) | `documentation/hardware/misc/` | Accelerator structure; Apple's //c memory card "Will not work with the Apple IIc Plus". See [iic-plus.md](iic-plus.md) |
+| *Apple IIc Plus Schematic* (7 pages) | archive.org/details/AppleIIcPlusSchematic (not on the mirror) | J13 pinout same as the //c; J13 on the 1 MHz side of the accelerator. See [iic-plus.md](iic-plus.md) |
+| Zip patent 4,794,523 | `documentation/hardware/accelerators/` | Bus writes are buffered and put out in the next PH0 cycle. See [iic-plus.md](iic-plus.md) |
 
 ### What this answers
 
@@ -23,8 +26,8 @@ What has been found, where it is, and what it tells us. Asimov mirror base:
   disabled; any access to `$C4xx` → enabled.
 - **Behaviour reference:** because the //c card is "functionally identical" to the IIe card (Apple II Memory Expansion
   Card, "Slinky"), the IIe card's documentation and schematic describe the //c card's register behaviour too.
-- **//c Plus:** has the connector, but Apple's own //c card doesn't work there. The CGGA running port 4 fast by default
-  is a likely reason (the card's I/O or timing at 4 MHz). That's a lead, not confirmed.
+- **//c Plus:** has the connector, but Apple's own //c card doesn't work there. The reason is unknown.
+  "Port 4 fast" is about caching its ROM code, not register accesses at 4 MHz. See [iic-plus.md](iic-plus.md).
 
 ### Mechanical and service (dealer instructions)
 
@@ -66,14 +69,13 @@ Forum posts are second-hand. Treat them as leads, not facts.
 | IIc ROM images | `emulators/rom_images/apple_iic_rom.zip` | Checked: it's the UniDisk 3.5 ROM (`$00`), not `$03`/`$04`. The Spanish IIc ROM is the original (`$FF`) |
 | //c ROM `$03` and ROM `$04` (32 KB dumps) | supplied by the project owner, not committed (copyright) | Card driver confirmed identical to 341-0344A; ROM `$04` STATUS fix. See [firmware-analysis.md](firmware-analysis.md) |
 | Apple II Memory Expansion Card ROM 341-0344A | `emulators/rom_images/Apple II Memory Expansion ROM_341-0344A.bin` | Disassembled: see [firmware-analysis.md](firmware-analysis.md) |
-| Apple IIc Plus Technical Look (HyperCard) | `documentation/hardware/misc/Apple IIc+ Technical Look (Mac Hypercard).zip` | IIc+ memory connector notes |
 | *Apple IIc Memory Expansion Card Owner's Guide* (scanned, no text layer) | `documentation/hardware/storage/memory/` | Probably user level, but check for a technical appendix |
-| Zip Chip manuals and patent | `documentation/hardware/accelerators/` | How a Zip-style accelerator handles slot I/O (the CGGA is Zip-derived) |
 
 ## Not found yet / blocked
 
 | What | Where it should be | Status |
 |---|---|---|
+| *Apple IIc Technical Reference*, the edition covering the IIc Plus (Ch. 11, gate array description) | archive.org? | Not searched for yet |
 | Schematic of the Apple II Memory Expansion Card (670-0024) | applelogic.org (Peripheral Cards page) | Host allowed, but its HTTPS certificate chain fails verification through the proxy |
 | wiki.apple2.org *RAM Cards* (//c vs //c+ PAL notes, AE / Sequential cards) | wiki.apple2.org | Host allowed, but the gateway can't connect to it (down or no HTTPS) |
 | Archived copies of the two pages above | web.archive.org | Host allowed, but the connection is dropped during the TLS handshake (outside the environment settings) |
