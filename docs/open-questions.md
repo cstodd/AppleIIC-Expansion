@@ -34,6 +34,7 @@ Step by step: [bench-guide.md](bench-guide.md).
 ## Mechanical
 - [x] Mounting: component side down on four nylon stand-offs, connector on the right, under the keyboard. Only
       logic board A2S4100 has the connector (dealer instructions).
+- [ ] Measure the owner's Apple card and a2heaven boards for the next four items ([bench-guide.md](bench-guide.md) §9).
 - [ ] Connector part number and height; stand-off hole positions; card outline.
 - [ ] The break at the pin 17/18 row: shown in the IIc Technical Reference's Fig. 11-43 and in the card's J1 (card manual
       Fig. 2-1). A split or keyed connector? Check a real card.

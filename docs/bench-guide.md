@@ -1,6 +1,7 @@
 # Bench guide: measuring the //c for the memory + clock card
 
-What to measure on a real //c before the schematic is drawn, in order. **No card is needed.** Allow an evening; if time is
+What to measure on a real //c before the schematic is drawn, in order. **Sections 1–8 need no card.** Section 9 uses the Apple and
+a2heaven cards the owner has. Allow an evening; if time is
 short, do the tests marked ★. The test loops were checked in a 65C02 emulator, but this guide hasn't been tried on a real //c.
 
 The same tests work on a //c+, with the extras in section 8. **The //c+ has a mains power supply inside the case: read section 8 first.**
@@ -55,8 +56,8 @@ Numbering zigzags: 1 is opposite 2, 3 opposite 4, up to 33 opposite 34.
 
 - The keyboard normally covers J13. See whether its cable lets it sit to one side **on something non-conductive**. If not, stop and
   tell me; the loops can be started from a disk instead.
-- A probe slip between pins 27/28 (+5 V) and a neighbour can damage the machine. **Connect and move probes with the power off.** If J13 has
-  pins, short female jumper wires (under 10 cm) are safer than hand-held probes.
+- A probe slip between pins 27/28 (+5 V) and a neighbour can damage the machine. **Connect and move probes with the power off.** J13 should be a
+  **socket** (a2heaven's manual says the card's pins go into it), so short male jumper wires (under 10 cm) are safer than hand-held probes.
 - Ground each probe with its spring to J13 GND: pin 30 is beside PH0, pin 9 is near D0.
 
 | Signal | Pin | | Signal | Pin |
@@ -153,6 +154,57 @@ Background: [iic-plus.md](iic-plus.md). Run sections 2–7 at normal speed (4 MH
 | **Card enable** | Enable loop; watch A15 | //c: a pulse every 7 µs. If the //c+ shows **none**, `$C400` comes from cache and our card would never be turned on | |
 | Position | Photos and heights over the CPU | Can one board fit both machines? | |
 
-## 9. What to send back
+## 9. Using the Apple and a2heaven cards
+
+> **The a2heaven RamExpress II+ keeps its RAM on a battery.** Copy anything you want off its RAM disk first. Don't run `C40AG` on it: that test may overwrite the RAM.
+
+### Measure the cards ★ (on the desk, no computer needed)
+
+These may save opening a machine just for mechanics: Apple's card is known to fit the //c, and a2heaven sells theirs for the //c and //c+.
+
+| Measure or photograph | Apple card | a2heaven card |
+|---|---|---|
+| Straight-down photos of both sides, with a ruler; chip and board markings readable | | |
+| Board outline, length × width | | |
+| Connector: pin length, thickness and spacing; any gap or key near pins 17/18; part number | | |
+| Pin 1 position relative to two board edges | | |
+| Stand-off holes: diameter, and positions relative to pin 1 | | |
+| Height above the board and below it (**this is our height budget**) | | |
+
+We only want the dimensions and the connector type, not a copy of anyone's design.
+
+### Quick tests at the keyboard
+
+Fit cards with the machine unplugged. **Don't force Apple's card into the //c+**: Apple says it doesn't work there. The schematics show the same pinout, but
+check first that it lines up and touches nothing.
+
+This program only reads the card's RAM. It turns the card on, sets the pointer to 0, reads 256 bytes and stops:
+
+1. Press Ctrl-Reset, then `CALL -151`.
+2. Type `C0C0.C0C2` and note the three bytes (is the card already on?).
+3. Type `300:AD 00 C4 9C C0 C0 9C C1 C0 9C C2 C0 A2 00 AD C3 C0 CA D0 FA 60`
+4. Type `300G`, then `C0C0.C0C2`, and note the three bytes.
+5. Press Ctrl-Reset, `CALL -151`, `300G`, `C0C0.C0C2`. Do this three times. (The program survives the reset.)
+
+| Result | Meaning |
+|---|---|
+| `00 01 F0` | Good: exactly 256 accesses, and the card is on |
+| `00 02 F0`, or any other count | Extra or missing accesses |
+| Three bytes that ignore the program | The card isn't being turned on |
+
+The third byte may start with something other than `F` on the a2heaven card.
+
+| Card and machine | Step 2 | Step 4 | Step 5 |
+|---|---|---|---|
+| Apple card, //c | | | |
+| Apple card, //c+ | | | |
+| Apple card, //c+ at 1 MHz (Esc at power-on) | | | |
+| a2heaven card, //c | | | |
+| a2heaven card, //c+ | | | |
+
+How far to trust it: a failure on the //c+ is a strong warning for our card. A pass with *Apple's* card is good evidence. A pass with a2heaven's is weaker, because it may have
+been designed around the problem. If step 2 already reads like a working card, the ROM turned it on and the enable question is still open: do the Enable loop in section 8.
+
+## 10. What to send back
 
 The filled-in tables, the photos, and screenshots of the write hold, the PH0 edges and anything that looks odd. That is enough to start the schematic.

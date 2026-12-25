@@ -46,7 +46,8 @@ work.) Candidates that would affect us too:
    Setup and hold times may therefore differ from the //c's.
 4. **Fit.** The //c+ card "bridged over the CPU" (forum lead), so connector position and height probably differ. That may mean a second board outline.
 
-The [bench guide](bench-guide.md) section 8 tests all four. The owner has a //c+ to measure (confirmed 2026-12-25).
+The [bench guide](bench-guide.md) section 8 tests all four. The owner has a //c+ to measure, plus Apple's //c card and
+a2heaven boards. With those, section 9 checks risks 1 and 2 without a scope.
 
 **Clock driver:** no change expected. Its SPI timing comes from bus cycles, not from instruction timing, so a faster CPU shouldn't upset it.
 
