@@ -5,7 +5,8 @@ Newest first. Update at least every couple of hours of work and before ending a 
 ## 2026-12-25
 - Wrote [docs/bench-guide.md](docs/bench-guide.md): mechanics, timing, bus-drive and power tests for a real //c, plus //c+ extras.
 - Wrote [docs/iic-plus.md](docs/iic-plus.md). Correction: "port 4 fast" means its ROM code is cacheable, not that card registers are accessed at 4 MHz.
-  New risk: a cached `$C4xx` read would never enable the card.
+- Read Apple's //c+ schematic (owner allowed archive.org): J13 has the //c pinout and sits on the 1 MHz side of the accelerator.
+- New risk: a cached `$C4xx` read would never enable the card.
 
 ## 2026-12-24
 - **Preliminary design started** at the owner's request; the Laser rev 0.2 card is working, so the gate is met. Work moved

@@ -16,6 +16,7 @@ What has been found, where it is, and what it tells us. Asimov mirror base:
 | *Apple IIe Memory Expansion Card Owner's Guide* (file named "Apple IIc Memory Card Owners Guide.pdf"), *Apple II Memory Expansion Card User's Manual* | `documentation/hardware/storage/memory/` | User level only. No register or hardware detail (the II manual's Appendix B points programmers to the firmware calls) |
 | IIc Plus Technical Reference, Appendix H, *Controlling the Apple IIc Plus Accelerator* | `documentation/hardware/machines/IIcPlus_Zip_HWRefAppendixH.pdf` | The cache glue gate array (CGGA) has a speed bit per port. **Port 4 defaults to fast** (with ports 3 and 7); ports 1, 2, 5 and 6, the speaker and the paddles default to 1 MHz |
 | *Apple IIc Plus Technical Look* (HyperCard stack) | `documentation/hardware/misc/` | Accelerator structure; Apple's //c memory card "Will not work with the Apple IIc Plus". See [iic-plus.md](iic-plus.md) |
+| *Apple IIc Plus Schematic* (7 pages) | archive.org/details/AppleIIcPlusSchematic (not on the mirror) | J13 pinout same as the //c; J13 on the 1 MHz side of the accelerator. See [iic-plus.md](iic-plus.md) |
 | Zip patent 4,794,523 | `documentation/hardware/accelerators/` | Bus writes are buffered and put out in the next PH0 cycle. See [iic-plus.md](iic-plus.md) |
 
 ### What this answers
@@ -74,7 +75,7 @@ Forum posts are second-hand. Treat them as leads, not facts.
 
 | What | Where it should be | Status |
 |---|---|---|
-| *Apple IIc Plus Schematic* (7 pages) | archive.org/details/AppleIIcPlusSchematic | Host not allowed yet; asked the owner 2026-12-25 |
+| *Apple IIc Technical Reference*, the edition covering the IIc Plus (Ch. 11, gate array description) | archive.org? | Not searched for yet |
 | Schematic of the Apple II Memory Expansion Card (670-0024) | applelogic.org (Peripheral Cards page) | Host allowed, but its HTTPS certificate chain fails verification through the proxy |
 | wiki.apple2.org *RAM Cards* (//c vs //c+ PAL notes, AE / Sequential cards) | wiki.apple2.org | Host allowed, but the gateway can't connect to it (down or no HTTPS) |
 | Archived copies of the two pages above | web.archive.org | Host allowed, but the connection is dropped during the TLS handshake (outside the environment settings) |

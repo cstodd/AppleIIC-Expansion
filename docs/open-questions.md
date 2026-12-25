@@ -23,7 +23,7 @@ Step by step: [bench-guide.md](bench-guide.md).
 - [ ] Read: data setup and hold around the falling edge of PH0.
 - [ ] Write: when data is valid relative to PH0 and R/W.
 - [ ] //c+ (4 MHz): what Apple's card needs a different PAL for, and whether `$C0Cx` accesses slow to 1 MHz.
-  Probably 1 MHz at the connector; main risks are the `$C4xx` enable being cached and extra accesses. See [iic-plus.md](iic-plus.md). Conflicting reports: Apple Tech Note #7 says the
+  The schematic shows J13 on the 1 MHz side with the //c pinout; main risks are the `$C4xx` enable being cached and extra accesses. See [iic-plus.md](iic-plus.md). Conflicting reports: Apple Tech Note #7 says the
   original card doesn't work in the //c+, but forum sellers say Apple's card and the Chinook C-RAM work there. Apple had a
   separate //c+ card ("Tiger Tail Plus", per Jeff Mazur on Applefritter).
   Lesson from the 128EX: strobes timed off the CPU at 1 MHz can come from a different path when accelerated.

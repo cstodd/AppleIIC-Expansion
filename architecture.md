@@ -111,7 +111,7 @@ From [rtc-dclock.md](docs/rtc-dclock.md):
 
 1 MHz //c: one access per CPU cycle, data valid in PH0 high. Unlike the Laser, there's no gate array in between, so the
 card sees the raw CPU bus timing. Measure read data setup/hold and write data validity against PH0 on a real //c. On the
-//c+ (4 MHz CPU with a cache), check what card accesses look like at J13; 1 MHz is expected ([docs/iic-plus.md](docs/iic-plus.md)). Lesson from the 128EX:
+//c+ (4 MHz CPU with a cache), check what card accesses look like at J13; the schematic puts J13 on the 1 MHz side ([docs/iic-plus.md](docs/iic-plus.md)). Lesson from the 128EX:
 don't trust 1 MHz assumptions in accelerated modes.
 
 ## 8. Software

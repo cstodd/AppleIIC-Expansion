@@ -137,7 +137,7 @@ Background: [iic-plus.md](iic-plus.md). Run sections 2–7 at normal speed (4 MH
 
 | Test | How | What we want to know | Result |
 |---|---|---|---|
-| PH0 at J13 | Same as section 4, at both speeds | Does it stay ~1 MHz when the CPU runs at 4? | |
+| PH0 at J13 | Same as section 4, at both speeds | Should stay ~1 MHz at both (per Apple's schematic) | |
 | **Extra accesses** | Read loop; show A15 and PH0 | Is A15 high for exactly **one** PH0 cycle each time? Extra cycles would make the RAM pointer skip | |
 | Access rate | Read and Write loops; time between A15 pulses | Shorter than the //c's 7 µs (Read) shows the loop runs from cache | |
 | **Card enable** | Enable loop; watch A15 | //c: a pulse every 7 µs. If the //c+ shows **none**, `$C400` comes from cache and our card would never be turned on | |

@@ -59,6 +59,8 @@ upload them again if they're needed.
 - Reachable and useful: `mirrors.apple2.org.za` (Asimov mirror; `site_files.txt` indexes it),
   `www.applefritter.com` (forums; search: `/search/node?keys=...`), `www.a2heaven.com`, `www.analog.com` (Maxim/Dallas
   data sheets).
+- `archive.org` pages and metadata work, but file downloads redirect to per-item servers (`iaNNNNNN.us.archive.org`), each of which has to be
+  allowed. Read `d1`/`d2`/`dir` from `https://archive.org/metadata/<item>` and fetch directly from those.
 - Allowed but **not reachable** from here: `www.applelogic.org` (its HTTPS certificate chain fails), `wiki.apple2.org`
   (gateway can't connect), `web.archive.org` (connection dropped during the handshake).
 - **When a host is blocked, ask the owner to allow it** (propose the environment change) before concluding something
