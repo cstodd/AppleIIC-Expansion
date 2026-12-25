@@ -6,6 +6,7 @@ Newest first. Update at least every couple of hours of work and before ending a 
 - Wrote [docs/bench-guide.md](docs/bench-guide.md): mechanics, timing, bus-drive and power tests for a real //c, plus //c+ extras.
 - Wrote [docs/iic-plus.md](docs/iic-plus.md). Correction: "port 4 fast" means its ROM code is cacheable, not that card registers are accessed at 4 MHz.
 - Read Apple's //c+ schematic (owner allowed archive.org): J13 has the //c pinout and sits on the 1 MHz side of the accelerator.
+- The owner has every //c variant, including a //c+. Added a machine order to the bench guide: memory-expansion //c first, then //c+.
 - New risk: a cached `$C4xx` read would never enable the card.
 
 ## 2026-12-24

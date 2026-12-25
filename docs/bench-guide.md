@@ -5,6 +5,16 @@ short, do the tests marked ★. The test loops were checked in a 65C02 emulator,
 
 The same tests work on a //c+, with the extras in section 8. **The //c+ has a mains power supply inside the case: read section 8 first.**
 
+## Which machines, in what order
+
+The owner has every //c variant. Keep a separate copy of the result tables for each machine measured.
+
+1. **Memory-expansion //c (ROM 3 or 4): everything in sections 1–7.** This one unblocks the schematic.
+2. **//c+: the mechanics (section 2) and section 8**, before the board outline is fixed. That decides whether one board can fit both.
+3. **A second memory-expansion //c, if there is one: only the ★ tests in sections 4 and 5**, to see how much machines vary.
+
+The original and UniDisk 3.5 //c (ROM 255 and 0) normally have no J13, so there is nothing to measure on them.
+
 ## 1. Before opening it
 
 - **Check the model.** In BASIC: `PRINT PEEK(64447)`

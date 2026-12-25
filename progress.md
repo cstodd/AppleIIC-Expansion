@@ -30,7 +30,7 @@ _Last updated: 2026-12-25._
 ### Open (full list: [docs/open-questions.md](docs/open-questions.md))
 - Needs a real //c / //c+: J13 bus timing against PH0, whether the motherboard drives D0–D7 on `$C0Cx` reads,
   connector part, height and keying, the //c+ card position over the CPU, //c+ 4 MHz behaviour.
-- Decisions for later: DClock compatibility, //c+ support (looks feasible: [docs/iic-plus.md](docs/iic-plus.md)).
+- Decisions for later: DClock compatibility, whether one board serves both the //c and //c+ (the owner has both to measure; electrically it looks feasible: [docs/iic-plus.md](docs/iic-plus.md)).
 - Sources still missing: the IIe card schematic (670-0024) and PAL equations, the apple2 wiki's //c vs //c+ notes.
   Their hosts aren't reachable from the cloud environment.
 
