@@ -10,6 +10,7 @@ Newest first. Update at least every couple of hours of work and before ending a 
 - The owner also has Apple's //c memory card and an a2heaven RamExpress II+. Added bench guide §9: card dimensions, and a typed test that shows extra accesses
   or a card that never turns on (checked in emulation). J13 is a socket, per a2heaven's manual.
 - Rewrote `progress.md` as a summary: status, decisions with reasons, risks, the owner's hardware, next steps.
+- PR #1 merged the preliminary design into `main`. Bench results go on branch `claude/bench-results`.
 - New risk: a cached `$C4xx` read would never enable the card.
 
 ## 2026-12-24

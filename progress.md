@@ -12,10 +12,10 @@ _Last updated: 2026-12-25._
 |---|---|
 | CPLD (`cpld/rev01`) | Written and fitted: 85 of 128 macrocells. Passes simulation as Verilog and as fitted equations. **Bus timing is assumed, not measured** |
 | Clock software (`software/rev01`) | 122-byte driver, CLOCK.SYSTEM and SET.CLOCK done. Pass in emulation and when replayed into the CPLD logic |
-| Bench guide | Written; no results yet |
+| Bench guide | Written; tests starting, no results yet |
 | Schematic, board | Not started. Need the measurements |
 
-All of this is on branch `claude/prelim-design-rev01`. `main` still holds only the research.
+All of this is on `main` (merged 2026-12-25, PR #1). The owner is starting the bench guide tests; results go on branch `claude/bench-results`.
 
 ### Decisions
 
