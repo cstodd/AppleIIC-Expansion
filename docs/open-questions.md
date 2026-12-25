@@ -18,11 +18,12 @@ schematic apply too. See [sources.md](sources.md).
       bus directly.
 
 ## Timing (scope on a real //c and //c+)
+Step by step: [bench-guide.md](bench-guide.md).
 - [ ] **First priority:** how long the CPU holds write data after PH0 falls (the design's tightest point).
 - [ ] Read: data setup and hold around the falling edge of PH0.
 - [ ] Write: when data is valid relative to PH0 and R/W.
 - [ ] //c+ (4 MHz): what Apple's card needs a different PAL for, and whether `$C0Cx` accesses slow to 1 MHz.
-  Lead: the IIc Plus CGGA runs **port 4 fast** by default (Appendix H). Conflicting reports: Apple Tech Note #7 says the
+  Probably 1 MHz at the connector; main risks are the `$C4xx` enable being cached and extra accesses. See [iic-plus.md](iic-plus.md). Conflicting reports: Apple Tech Note #7 says the
   original card doesn't work in the //c+, but forum sellers say Apple's card and the Chinook C-RAM work there. Apple had a
   separate //c+ card ("Tiger Tail Plus", per Jeff Mazur on Applefritter).
   Lesson from the 128EX: strobes timed off the CPU at 1 MHz can come from a different path when accelerated.

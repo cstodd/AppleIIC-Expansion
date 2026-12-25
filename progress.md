@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-12-24._
+_Last updated: 2026-12-25._
 
 ## Where we are now
 
@@ -30,13 +30,13 @@ _Last updated: 2026-12-24._
 ### Open (full list: [docs/open-questions.md](docs/open-questions.md))
 - Needs a real //c / //c+: J13 bus timing against PH0, whether the motherboard drives D0–D7 on `$C0Cx` reads,
   connector part, height and keying, the //c+ card position over the CPU, //c+ 4 MHz behaviour.
-- Decisions for later: DClock compatibility, battery-backing the SRAM, //c+ support.
+- Decisions for later: DClock compatibility, //c+ support (looks feasible: [docs/iic-plus.md](docs/iic-plus.md)).
 - Sources still missing: the IIe card schematic (670-0024) and PAL equations, the apple2 wiki's //c vs //c+ notes.
   Their hosts aren't reachable from the cloud environment.
 
 ### Next steps
 1. On a real //c: scope J13 (write-data hold after PH0 falls; does the motherboard drive D0–D7 on a `$C0Cx` read?), measure
-   the connector, stand-offs and clearance, and the +5 V current. List: [docs/preliminary-design.md](docs/preliminary-design.md) §7.
+   the connector, stand-offs and clearance, and the +5 V current. **Waiting on the owner**, step by step: [docs/bench-guide.md](docs/bench-guide.md).
 2. Put the measured timing into the CPLD testbench and re-run it.
 3. Confirm the CPLD's lifecycle status and how JLCPCB will get it (preliminary-design.md §1).
 4. Schematic, then board. Decided: battery-backed SRAM; JLCPCB fits the CPLD.

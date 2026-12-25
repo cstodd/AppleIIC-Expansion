@@ -2,6 +2,11 @@
 
 Newest first. Update at least every couple of hours of work and before ending a session (see `CLAUDE.md`).
 
+## 2026-12-25
+- Wrote [docs/bench-guide.md](docs/bench-guide.md): mechanics, timing, bus-drive and power tests for a real //c, plus //c+ extras.
+- Wrote [docs/iic-plus.md](docs/iic-plus.md). Correction: "port 4 fast" means its ROM code is cacheable, not that card registers are accessed at 4 MHz.
+  New risk: a cached `$C4xx` read would never enable the card.
+
 ## 2026-12-24
 - **Preliminary design started** at the owner's request; the Laser rev 0.2 card is working, so the gate is met. Work moved
   from `main` to a branch. New: `docs/preliminary-design.md`.

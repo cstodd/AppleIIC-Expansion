@@ -127,6 +127,8 @@ Read data is ready about 390 ns before PH0 falls at 1 MHz (assumed 4 MHz bus: 27
 
 ## 7. Before a schematic or board
 
+How to do 1–3: [bench-guide.md](bench-guide.md).
+
 1. **Scope J13 on the real //c:** PH0, R/W, an address line and D0 on `$C0C3` reads and writes. Most wanted: write-data hold after PH0
    falls, and whether the motherboard drives D0–D7 during a `$C0Cx` read (if it does, U2 would fight it).
 2. **Measure the mechanics:** connector type, height, keying at pins 17/18, stand-off holes, clearance under the keyboard.
