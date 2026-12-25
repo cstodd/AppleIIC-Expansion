@@ -7,7 +7,7 @@ Newest first. Update at least every couple of hours of work and before ending a 
 - Wrote [docs/iic-plus.md](docs/iic-plus.md). Correction: "port 4 fast" means its ROM code is cacheable, not that card registers are accessed at 4 MHz.
 - Read Apple's //c+ schematic (owner allowed archive.org): J13 has the //c pinout and sits on the 1 MHz side of the accelerator.
 - The owner has every //c variant, including a //c+. Added a machine order to the bench guide: memory-expansion //c first, then //c+.
-- The owner also has Apple's //c memory card and a2heaven boards. Added bench guide §9: card dimensions, and a typed test that shows extra accesses
+- The owner also has Apple's //c memory card and an a2heaven RamExpress II+. Added bench guide §9: card dimensions, and a typed test that shows extra accesses
   or a card that never turns on (checked in emulation). J13 is a socket, per a2heaven's manual.
 - New risk: a cached `$C4xx` read would never enable the card.
 
